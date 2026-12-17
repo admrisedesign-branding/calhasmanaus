@@ -1595,6 +1595,7 @@
     color: var(--white);
     letter-spacing: -0.02em;
   }
+  .form-option.largo { grid-column: 1 / -1; }
   .form-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3138,6 +3139,7 @@
               <button type="button" class="form-option" data-val="sobrado" data-score="6"><div class="opt-title">Sobrado</div><div class="opt-desc">Dois pavimentos</div></button>
               <button type="button" class="form-option" data-val="comercio" data-score="8"><div class="opt-title">Comércio</div><div class="opt-desc">Loja / sala</div></button>
               <button type="button" class="form-option" data-val="galpao" data-score="10"><div class="opt-title">Galpão</div><div class="opt-desc">Indústria / grande área</div></button>
+              <button type="button" class="form-option largo" data-val="condominio" data-score="10"><div class="opt-title">Condomínio</div><div class="opt-desc">Prédio ou residencial</div></button>
             </div>
             <div class="form-field" style="margin-top:16px;">
               <label>Tamanho aproximado (opcional)</label>
@@ -3245,11 +3247,11 @@ function abrirFunil(origem){
   if(origem) LEAD_ORIGEM=origem; goToForm();
 }
 var SVC_LABEL={calhas:"Calhas",rufos:"Rufos",telhados:"Telhado metálico",impermeabilizacao:"Chapeamento de laje",coberturas:"Cobertura",limpeza:"Limpeza/manutenção"};
-var IMO_LABEL={casa:"Casa",sobrado:"Sobrado",comercio:"Comércio",galpao:"Galpão"};
+var IMO_LABEL={casa:"Casa",sobrado:"Sobrado",comercio:"Comércio",galpao:"Galpão",condominio:"Condomínio"};
 var URG_LABEL={emergencia:"EMERGÊNCIA (vazando agora)",mes:"Resolver este mês",planejando:"Planejando/orçando",pesquisando:"Pesquisando preço"};
 /* Como o lead se apresenta no WhatsApp — os dados estruturados vao pro Capta,
    entao aqui a mensagem pode soar como gente, nao como formulario preenchido. */
-var IMO_FRASE={casa:"uma casa",sobrado:"um sobrado",comercio:"um comércio",galpao:"um galpão"};
+var IMO_FRASE={casa:"uma casa",sobrado:"um sobrado",comercio:"um comércio",galpao:"um galpão",condominio:"um condomínio"};
 var URG_FRASE={emergencia:"É urgente: está vazando agora.",mes:"Queria resolver ainda este mês.",planejando:"Estou planejando a obra e queria um orçamento pra me organizar.",pesquisando:"Por enquanto estou pesquisando preço."};
 function montarMsg(nome,bairro,cidade){
   var p=(nome||'').trim().split(/\s+/)[0]||'';
