@@ -2613,6 +2613,126 @@
     .hero h1{ font-size:clamp(32px, 10.5vw, 50px) !important; line-height:1.04 !important; letter-spacing:-0.03em; }
   }
 
+
+  /* ===== v2 (dez/2026): legibilidade do hero, obras, antes e depois, galeria e movimento ===== */
+  .hero h1{ text-shadow:0 2px 18px rgba(0,0,0,.28); }
+  .hero h1 .hl{ color:#9DB8FF; }
+  .hero-sub{ color:#EEF1F8; text-shadow:0 1px 10px rgba(0,0,0,.3); }
+  .hero-badge{ text-shadow:none; }
+
+  /* números que contam */
+  .stat-item .num b{ font-weight:inherit; font-variant-numeric:tabular-nums; }
+
+  /* faixa de serviços correndo */
+  .cm-marquee{ background:var(--red); overflow:hidden; padding:18px 0; position:relative; z-index:2; }
+  .cm-mq-track{ display:flex; width:max-content; gap:28px; align-items:center; animation:cmMq 38s linear infinite; }
+  .cm-mq-track span{ font-size:15px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#fff; white-space:nowrap; }
+  .cm-mq-track i{ font-style:normal; color:rgba(255,255,255,.55); font-size:12px; }
+  @keyframes cmMq{ to{ transform:translateX(-50%); } }
+
+  /* obras em vídeo */
+  .obras-sec{ background:radial-gradient(900px 420px at 50% 0%, rgba(46,84,232,.16), transparent 70%), var(--black); padding-bottom:110px; }
+  .obras-sec .section-sub{ margin-bottom:48px; }
+  .obras-wrap{ position:relative; }
+  .obras-track{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    padding:6px max(24px, calc((100vw - 1200px)/2 + 24px)) 18px; scroll-padding:0 max(24px, calc((100vw - 1200px)/2 + 24px)); }
+  .obras-track::-webkit-scrollbar{ display:none; }
+  .obra-card{ flex:0 0 clamp(220px, 23vw, 290px); aspect-ratio:2/3; margin:0; position:relative; border-radius:18px; overflow:hidden;
+    background:#11162a; scroll-snap-align:start; border:1px solid var(--border-strong); box-shadow:0 18px 40px rgba(0,0,0,.35);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+  .obra-card:hover{ transform:translateY(-6px); border-color:rgba(157,184,255,.45); }
+  .obra-card video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .obra-card figcaption{ position:absolute; left:0; right:0; bottom:0; padding:44px 16px 16px; display:flex; flex-direction:column; gap:2px;
+    background:linear-gradient(180deg, transparent, rgba(5,8,20,.85)); }
+  .obra-card figcaption b{ color:#fff; font-size:16px; font-weight:600; }
+  .obra-card figcaption span{ color:#9DB8FF; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .obras-nav{ position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:48px; height:48px; border-radius:50%;
+    border:1px solid var(--border-strong); background:rgba(10,14,30,.72); color:#fff; font-size:26px; line-height:1; cursor:pointer;
+    backdrop-filter:blur(8px); transition:background .2s, opacity .2s; }
+  .obras-nav:hover{ background:var(--red); }
+  .obras-nav.prev{ left:max(12px, calc((100vw - 1200px)/2 - 8px)); }
+  .obras-nav.next{ right:max(12px, calc((100vw - 1200px)/2 - 8px)); }
+  .obras-nav[disabled]{ opacity:0; pointer-events:none; }
+
+  /* antes e depois */
+  .ba-sec{ background:linear-gradient(180deg, var(--black), #0c1230); }
+  .ba-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .ba-txt .section-title{ font-size:52px; }
+  .ba-txt .section-sub{ margin-bottom:28px; }
+  .ba-list{ list-style:none; padding:0; margin:0 0 32px; display:grid; gap:12px; }
+  .ba-list li{ position:relative; padding-left:30px; color:var(--gray-100); font-size:16px; }
+  .ba-list li::before{ content:'✓'; position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:rgba(46,84,232,.25);
+    color:#9DB8FF; font-size:12px; font-weight:700; display:grid; place-items:center; }
+  .ba-box{ position:relative; aspect-ratio:3/5; max-height:680px; max-width:420px; width:100%; margin-left:auto; border-radius:20px; overflow:hidden;
+    border:1px solid var(--border-strong); box-shadow:0 30px 70px rgba(0,0,0,.45); user-select:none; touch-action:pan-y; }
+  .ba-box img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .ba-top{ position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--p)) 0 0); }
+  .ba-handle{ position:absolute; top:0; bottom:0; left:var(--p); width:3px; margin-left:-1.5px; background:#fff; pointer-events:none; box-shadow:0 0 14px rgba(0,0,0,.45); }
+  .ba-handle i{ position:absolute; top:50%; left:50%; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:var(--red); color:#fff;
+    display:grid; place-items:center; font-style:normal; font-weight:700; font-size:20px; box-shadow:0 6px 20px rgba(0,0,0,.45); }
+  .ba-tag{ position:absolute; top:16px; padding:7px 13px; border-radius:999px; background:rgba(10,12,24,.78); color:#fff; font-size:11px; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; pointer-events:none; }
+  .ba-tag.l{ left:16px; } .ba-tag.r{ right:16px; background:var(--red); }
+  .ba-range{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; -webkit-appearance:none; appearance:none; }
+  .ba-box.hint .ba-handle, .ba-box.hint .ba-top{ transition:left .9s cubic-bezier(.45,0,.2,1), clip-path .9s cubic-bezier(.45,0,.2,1); }
+
+  /* galeria */
+  .gal-sec{ background:var(--off-white); }
+  .gal-grid{ display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:240px; gap:14px; }
+  .gal-item{ position:relative; border:0; padding:0; margin:0; border-radius:16px; overflow:hidden; cursor:zoom-in; background:#dde3f0; }
+  .gal-item.big{ grid-row:span 2; }
+  .gal-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .gal-item:hover img{ transform:scale(1.06); }
+  .gal-item span{ position:absolute; left:12px; bottom:12px; right:12px; text-align:left; color:#fff; font-size:13px; font-weight:600;
+    text-shadow:0 1px 8px rgba(0,0,0,.6); opacity:0; transform:translateY(6px); transition:all .3s; }
+  .gal-item::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(5,10,30,.6)); opacity:0; transition:opacity .3s; }
+  .gal-item:hover span, .gal-item:hover::after{ opacity:1; transform:none; }
+  .gal-item span{ z-index:1; }
+  .gal-more{ text-align:center; margin-top:40px; }
+  .gal-ig{ display:inline-flex; color:var(--red-deep) !important; border:1px solid rgba(27,52,184,.35) !important; background:#fff !important; }
+  .gal-ig:hover{ background:var(--red) !important; color:#fff !important; }
+  .gal-lb{ position:fixed; inset:0; z-index:9999; background:rgba(4,6,16,.94); display:flex; align-items:center; justify-content:center; padding:24px; }
+  .gal-lb[hidden]{ display:none; }
+  .gal-lb img{ max-width:min(92vw, 760px); max-height:86vh; border-radius:14px; object-fit:contain; }
+  .gal-lb-x, .gal-lb-nav{ position:absolute; border:0; background:rgba(255,255,255,.1); color:#fff; width:48px; height:48px; border-radius:50%; font-size:28px; line-height:1; cursor:pointer; }
+  .gal-lb-x{ top:18px; right:18px; }
+  .gal-lb-nav.prev{ left:18px; top:50%; transform:translateY(-50%); }
+  .gal-lb-nav.next{ right:18px; top:50%; transform:translateY(-50%); }
+
+  /* revelação ao rolar */
+  .js-rv .rv{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .js-rv .rv.in{ opacity:1; transform:none; }
+
+  @media (max-width:1024px){
+    .ba-grid{ grid-template-columns:1fr; gap:40px; }
+    .ba-box{ max-width:520px; margin:0 auto; }
+    .gal-grid{ grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (max-width:768px){
+    .cm-marquee{ padding:14px 0; }
+    .cm-mq-track span{ font-size:13px; }
+    .obras-sec{ padding-bottom:80px; }
+    .obras-track{ gap:12px; padding:4px 20px 14px; scroll-padding:0 20px; }
+    .obra-card{ flex-basis:68%; scroll-snap-align:center; }
+    .obras-nav{ display:none; }
+    .ba-txt{ text-align:center; }
+    .ba-txt .section-title{ font-size:34px; }
+    .ba-list{ text-align:left; max-width:320px; margin:0 auto 28px; }
+    .ba-box{ border-radius:16px; }
+    .gal-grid{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:12px; margin:0 -20px; padding:0 20px 6px; }
+    .gal-grid::-webkit-scrollbar{ display:none; }
+    .gal-item, .gal-item.big{ flex:0 0 72%; aspect-ratio:4/5; scroll-snap-align:center; }
+    .gal-item span{ opacity:1; transform:none; }
+    .gal-item::after{ opacity:1; }
+    .gal-lb-nav{ top:auto !important; bottom:24px; transform:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cm-mq-track{ animation:none; }
+    .js-rv .rv{ opacity:1; transform:none; transition:none; }
+  }
+
+  .js-rv .obra-card.rv.in:hover{ transform:translateY(-6px); }
+
 </style>
 </head>
 
@@ -2628,6 +2748,7 @@
     </a>
     <ul>
       <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#obras">Obras</a></li>
       <li><a href="#materiais">Materiais</a></li>
       <li><a href="#pilares">Diferencial</a></li>
       <li><a href="#fabrica">Sobre</a></li>
@@ -2649,7 +2770,7 @@
   <div class="hero-glow"></div>
   <div class="container">
     <div class="hero-badge"><span class="dot"></span> Especialistas em Calhas, Rufos e Telhados Metálicos · <strong>Manaus</strong></div>
-    <h1>Especialistas em Calhas, Rufos<br class="br-m"> e <span style="color: var(--red)">Telhados Metálicos</span><br> em <span style="color: var(--red)">Manaus</span>.</h1>
+    <h1>Especialistas em Calhas, Rufos<br class="br-m"> e <span class="hl">Telhados Metálicos</span><br> em <span class="hl">Manaus</span>.</h1>
     <p class="hero-sub">Fabricamos e instalamos calhas, rufos, telhados metálicos e estruturas metálicas sob medida, utilizando materiais de alta qualidade, mão de obra especializada e garantia de instalação.</p>
     <div class="hero-ctas">
       <a href="#form" class="btn-primary">Solicitar Orçamento</a>
@@ -2686,11 +2807,15 @@
 
 <!-- STATS -->
 <section class="stats-bar"><div class="container"><div class="stats-grid">
-  <div class="stat-item"><div class="num">2<span class="small">anos</span></div><div class="lbl">Empresa Destaque do Segmento</div></div>
-  <div class="stat-item"><div class="num">7<span class="small">k</span></div><div class="lbl">Seguidores no Instagram</div></div>
-  <div class="stat-item"><div class="num">100<span class="small">%</span></div><div class="lbl">Fabricação sob medida</div></div>
-  <div class="stat-item"><div class="num">100<span class="small">%</span></div><div class="lbl">Atendemos Manaus e Região Metropolitana</div></div>
+  <div class="stat-item"><div class="num"><b data-to="2">2</b><span class="small">anos</span></div><div class="lbl">Empresa Destaque do Segmento</div></div>
+  <div class="stat-item"><div class="num"><b data-to="7">7</b><span class="small">k</span></div><div class="lbl">Seguidores no Instagram</div></div>
+  <div class="stat-item"><div class="num"><b data-to="100">100</b><span class="small">%</span></div><div class="lbl">Fabricação sob medida</div></div>
+  <div class="stat-item"><div class="num"><b data-to="100">100</b><span class="small">%</span></div><div class="lbl">Atendemos Manaus e Região Metropolitana</div></div>
 </div></div></section>
+
+
+<!-- FAIXA DE SERVIÇOS -->
+<div class="cm-marquee" aria-label="Serviços da Calhas Manaus"><div class="cm-mq-track"><span>Calhas sob medida</span><i aria-hidden="true">✦</i><span>Rufos</span><i aria-hidden="true">✦</i><span>Telhados metálicos</span><i aria-hidden="true">✦</i><span>Chapeamento de lajes</span><i aria-hidden="true">✦</i><span>Estruturas metálicas</span><i aria-hidden="true">✦</i><span>Limpeza e manutenção</span><i aria-hidden="true">✦</i><span>Galvalume</span><i aria-hidden="true">✦</i><span>Fabricação própria</span><i aria-hidden="true">✦</i><span>Calhas sob medida</span><i aria-hidden="true">✦</i><span>Rufos</span><i aria-hidden="true">✦</i><span>Telhados metálicos</span><i aria-hidden="true">✦</i><span>Chapeamento de lajes</span><i aria-hidden="true">✦</i><span>Estruturas metálicas</span><i aria-hidden="true">✦</i><span>Limpeza e manutenção</span><i aria-hidden="true">✦</i><span>Galvalume</span><i aria-hidden="true">✦</i><span>Fabricação própria</span><i aria-hidden="true">✦</i></div></div>
 
 <!-- COMPARATIVO -->
 <section>
@@ -2799,6 +2924,56 @@
   </div>
 </section>
 
+
+<!-- OBRAS EM VÍDEO -->
+<section class="obras-sec" id="obras">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="section-eyebrow">Obras reais</span>
+      <h2 class="section-title">Nosso trabalho,<br><span class="serif">visto de perto.</span></h2>
+      <p class="section-sub">Calhas, rufos e telhados que fabricamos e instalamos em Manaus. Cada projeto é medido, fabricado e entregue pela nossa equipe.</p>
+    </div>
+  </div>
+  <div class="obras-wrap">
+    <button type="button" class="obras-nav prev" aria-label="Voltar">‹</button>
+    <div class="obras-track">
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-1.jpg" data-src="assets/obras/obra-1.mp4" aria-label="Telhado metálico, vista de drone"></video><figcaption><b>Telhado metálico</b><span>vista de drone</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-2.jpg" data-src="assets/obras/obra-2.mp4" aria-label="Telhado galvalume, acabamento final"></video><figcaption><b>Telhado galvalume</b><span>acabamento final</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-4.jpg" data-src="assets/obras/obra-4.mp4" aria-label="Calha de beiral, sob medida"></video><figcaption><b>Calha de beiral</b><span>sob medida</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-3.jpg" data-src="assets/obras/obra-3.mp4" aria-label="Cobertura metálica, vista de drone"></video><figcaption><b>Cobertura metálica</b><span>vista de drone</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-5.jpg" data-src="assets/obras/obra-5.mp4" aria-label="Condutor pluvial, instalação"></video><figcaption><b>Condutor pluvial</b><span>instalação</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-7.jpg" data-src="assets/obras/obra-7.mp4" aria-label="Rufo de platibanda, vedação"></video><figcaption><b>Rufo de platibanda</b><span>vedação</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-6.jpg" data-src="assets/obras/obra-6.mp4" aria-label="Telhado residencial, galvalume"></video><figcaption><b>Telhado residencial</b><span>galvalume</span></figcaption></figure>
+      <figure class="obra-card"><video muted loop playsinline preload="none" poster="assets/obras/obra-8.jpg" data-src="assets/obras/obra-8.mp4" aria-label="Obra em andamento, troca de cobertura"></video><figcaption><b>Obra em andamento</b><span>troca de cobertura</span></figcaption></figure>
+    </div>
+    <button type="button" class="obras-nav next" aria-label="Avançar">›</button>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section class="ba-sec" id="antes-depois">
+  <div class="container ba-grid">
+    <div class="ba-txt">
+      <span class="section-eyebrow">Antes e depois</span>
+      <h2 class="section-title">A mesma cobertura.<br><span class="serif">Outra história.</span></h2>
+      <p class="section-sub">Telhas antigas, desgastadas e cheias de remendos deram lugar a uma cobertura metálica nova, vedada e pronta para o inverno amazônico. Arraste para comparar.</p>
+      <ul class="ba-list">
+        <li>Retirada da cobertura antiga</li>
+        <li>Estrutura revisada e reforçada</li>
+        <li>Telhas metálicas, rufos e calhas sob medida</li>
+      </ul>
+      <a href="#form" class="btn-primary">Quero um orçamento</a>
+    </div>
+    <div class="ba-box" style="--p:50%">
+      <img class="ba-after" src="assets/obras/depois.jpg" alt="Cobertura nova em telha metálica, vista de drone" loading="lazy">
+      <div class="ba-top"><img src="assets/obras/antes.jpg" alt="Cobertura antiga, desgastada e com remendos, vista de drone" loading="lazy"></div>
+      <span class="ba-tag l">Antes</span><span class="ba-tag r">Depois</span>
+      <div class="ba-handle" aria-hidden="true"><i>⇆</i></div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+    </div>
+  </div>
+</section>
+
 <!-- MATERIAIS -->
 <section id="materiais" class="section-white">
   <div class="container">
@@ -2855,6 +3030,34 @@
   </div>
 </section>
 
+
+<!-- GALERIA DE PROJETOS -->
+<section class="gal-sec section-white" id="projetos">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="section-eyebrow">Projetos</span>
+      <h2 class="section-title">Cada detalhe<br><span class="serif">conta.</span></h2>
+      <p class="section-sub">Acabamento de quem fabrica a própria peça. Toque numa foto para ampliar.</p>
+    </div>
+    <div class="gal-grid">
+      <button type="button" class="gal-item big" data-full="assets/obras/foto-01.jpg"><img src="assets/obras/foto-01.jpg" alt="Telhado metálico com rufo de encosto" loading="lazy"><span>Telhado metálico com rufo de encosto</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-02.jpg"><img src="assets/obras/foto-02.jpg" alt="Telhado galvalume" loading="lazy"><span>Telhado galvalume</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-03.jpg"><img src="assets/obras/foto-03.jpg" alt="Calha de beiral" loading="lazy"><span>Calha de beiral</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-04.jpg"><img src="assets/obras/foto-04.jpg" alt="Rufo e arremate na parede" loading="lazy"><span>Rufo e arremate na parede</span></button>
+      <button type="button" class="gal-item big" data-full="assets/obras/foto-05.jpg"><img src="assets/obras/foto-05.jpg" alt="Estrutura metálica em montagem" loading="lazy"><span>Estrutura metálica em montagem</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-06.jpg"><img src="assets/obras/foto-06.jpg" alt="Telhado metálico com rufo" loading="lazy"><span>Telhado metálico com rufo</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-07.jpg"><img src="assets/obras/foto-07.jpg" alt="Cobertura metálica finalizada" loading="lazy"><span>Cobertura metálica finalizada</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-08.jpg"><img src="assets/obras/foto-08.jpg" alt="Condutor de água pluvial" loading="lazy"><span>Condutor de água pluvial</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-09.jpg"><img src="assets/obras/foto-09.jpg" alt="Rufo de platibanda" loading="lazy"><span>Rufo de platibanda</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-10.jpg"><img src="assets/obras/foto-10.jpg" alt="Obra em andamento" loading="lazy"><span>Obra em andamento</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-11.jpg"><img src="assets/obras/foto-11.jpg" alt="Telhado metálico residencial" loading="lazy"><span>Telhado metálico residencial</span></button>
+      <button type="button" class="gal-item" data-full="assets/obras/foto-12.jpg"><img src="assets/obras/foto-12.jpg" alt="Cobertura metálica, vista de drone" loading="lazy"><span>Cobertura metálica, vista de drone</span></button>
+    </div>
+    <div class="gal-more"><a href="https://www.instagram.com/calhasmanaus/" target="_blank" rel="noopener" class="btn-secondary gal-ig">Ver mais obras no Instagram</a></div>
+  </div>
+</section>
+<div class="gal-lb" hidden><button type="button" class="gal-lb-x" aria-label="Fechar">×</button><button type="button" class="gal-lb-nav prev" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="gal-lb-nav next" aria-label="Próxima foto">›</button></div>
+
 <!-- SOBRE / PROVA -->
 <section class="prova-section" id="fabrica">
   <div class="container">
@@ -2862,7 +3065,7 @@
       <span class="section-eyebrow">Confiança</span>
       <h2 class="section-title">Referência em calhas, rufos<br>e <span class="serif">telhados metálicos em Manaus.</span></h2>
       <p class="section-sub">Especialistas em calhas, rufos, telhados e estruturas metálicas, com fabricação própria, materiais de alta qualidade e acabamento de excelência.</p>
-      <a href="https://www.instagram.com/calhasmanaus/" target="_blank" class="prova-cta">Confira nossos projetos</a>
+      <a href="#projetos" class="prova-cta">Confira nossos projetos</a>
     </div>
     <div class="parceiros">
       <div class="parceiros-label">Formas de pagamento</div>
@@ -3183,6 +3386,78 @@ function initCarousels(){
 }
 initCarousels();
 window.addEventListener('orientationchange',function(){ setTimeout(initCarousels,300); });
+
+/* ===== v2 (dez/2026): números, obras em vídeo, antes e depois, galeria, revelação ===== */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile=window.matchMedia('(max-width:768px)').matches;
+  var hasIO='IntersectionObserver' in window;
+
+  /* números que contam ao aparecer */
+  function count(b){ if(b.dataset.done) return; b.dataset.done='1'; var to=+b.getAttribute('data-to'); if(reduce){ b.textContent=to; return; }
+    var t0=null, dur=1400; function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      b.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(step); } b.textContent='0'; requestAnimationFrame(step); }
+  var nums=document.querySelectorAll('.stat-item b[data-to]');
+  if(hasIO){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ count(e.target); io.unobserve(e.target); } }); },{threshold:.6});
+    nums.forEach(function(b){ io.observe(b); }); }
+
+  /* vídeos das obras: carregam perto da tela e tocam só quando visíveis */
+  var vids=document.querySelectorAll('.obra-card video');
+  function load(v){ if(!v.src && v.dataset.src){ v.src=v.dataset.src; } }
+  if(hasIO){
+    var pre=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ load(e.target); pre.unobserve(e.target); } }); },{rootMargin:'300px'});
+    var vis=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+      if(e.isIntersecting && e.intersectionRatio>=.55 && !reduce){ load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); } }); },{threshold:[0,.55,1]});
+    vids.forEach(function(v){ pre.observe(v); vis.observe(v); });
+  } else { vids.forEach(function(v){ load(v); }); }
+
+  /* setas da faixa de obras (desktop) */
+  var track=document.querySelector('.obras-track');
+  if(track){ var pv=document.querySelector('.obras-nav.prev'), nx=document.querySelector('.obras-nav.next');
+    var stepW=function(){ var c=track.querySelector('.obra-card'); return c ? c.offsetWidth+18 : 300; };
+    var upd=function(){ if(!pv) return; pv.disabled=track.scrollLeft<8; nx.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-8; };
+    if(pv) pv.addEventListener('click',function(){ track.scrollBy({left:-stepW()*2,behavior:'smooth'}); });
+    if(nx) nx.addEventListener('click',function(){ track.scrollBy({left:stepW()*2,behavior:'smooth'}); });
+    track.addEventListener('scroll',function(){ requestAnimationFrame(upd); },{passive:true}); window.addEventListener('resize',upd); upd(); }
+
+  /* comparador de antes e depois */
+  document.querySelectorAll('.ba-box').forEach(function(box){
+    var r=box.querySelector('.ba-range'); if(!r) return;
+    var set=function(v){ box.style.setProperty('--p', v+'%'); };
+    r.addEventListener('input',function(){ box.classList.remove('hint'); set(r.value); });
+    if(hasIO && !reduce){ var once=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; once.disconnect();
+      box.classList.add('hint'); var seq=[22,78,50], i=0;
+      (function nxt(){ if(!box.classList.contains('hint')||i>=seq.length){ box.classList.remove('hint'); return; } set(seq[i]); r.value=seq[i]; i++; setTimeout(nxt,950); })(); },{threshold:.5});
+      once.observe(box); }
+  });
+
+  /* galeria com ampliação */
+  var items=[].slice.call(document.querySelectorAll('.gal-item')), lb=document.querySelector('.gal-lb');
+  if(lb && items.length){ var img=lb.querySelector('img'), cur=0, lastFocus=null;
+    var show=function(i){ cur=(i+items.length)%items.length; var it=items[cur]; img.src=it.dataset.full; img.alt=it.querySelector('img').alt; };
+    var open=function(i){ lastFocus=document.activeElement; show(i); lb.hidden=false; document.documentElement.style.overflow='hidden'; lb.querySelector('.gal-lb-x').focus(); };
+    var close=function(){ lb.hidden=true; document.documentElement.style.overflow=''; if(lastFocus) lastFocus.focus({preventScroll:true}); };
+    items.forEach(function(it,i){ it.addEventListener('click',function(){ open(i); }); });
+    lb.querySelector('.gal-lb-x').addEventListener('click',close);
+    lb.querySelector('.gal-lb-nav.prev').addEventListener('click',function(e){ e.stopPropagation(); show(cur-1); });
+    lb.querySelector('.gal-lb-nav.next').addEventListener('click',function(e){ e.stopPropagation(); show(cur+1); });
+    lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+    document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+    var sx=null; lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+    lb.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); sx=null; });
+  }
+
+  /* revelação suave ao rolar (cards em carrossel no celular ficam de fora) */
+  if(hasIO && !reduce){
+    var sel=['.section-head-center','.comp-box','.ba-txt','.ba-box','.stat-item'];
+    if(!mobile) sel=sel.concat(['.produto-card','.pilar-card','.depoimento-card','.gal-item','.obra-card']);
+    var els=document.querySelectorAll(sel.join(','));
+    document.documentElement.classList.add('js-rv');
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0; el.style.setProperty('--d', (Math.min(sib,5)*0.07)+'s'); el.classList.add('rv'); ro.observe(el); });
+  }
+})();
+
 </script>
 </body>
 </html>
