@@ -3246,6 +3246,15 @@ function abrirFunil(origem){
   }
   if(origem) LEAD_ORIGEM=origem; goToForm();
 }
+/* Atribuição: guarda o 1º clique da visita (gclid do Google Ads, utm_*) e manda junto ao Capta */
+var CM_UTM=(function(){var k='cm_utm',u={};try{u=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}
+  try{var q=new URLSearchParams(location.search),n={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'].forEach(function(c){var v=q.get(c);if(v)n[c]=v.slice(0,300);});
+    if(Object.keys(n).length){u=n;u.landing=location.href.slice(0,500);u.referrer=(document.referrer||'').slice(0,500);u.em=Date.now();try{localStorage.setItem(k,JSON.stringify(u));}catch(e){}}}catch(e){}
+  if(u.em&&Date.now()-u.em>30*864e5)u={};
+  if(!u.gclid&&(u.gbraid||u.wbraid))u.gclid=u.gbraid||u.wbraid;
+  if(u.gclid&&!u.utm_source){u.utm_source='google';u.utm_medium='cpc';}
+  if(u.gclid&&LEAD_ORIGEM==='site')LEAD_ORIGEM='google';
+  return u;})();
 var SVC_LABEL={calhas:"Calhas",rufos:"Rufos",telhados:"Telhado metálico",impermeabilizacao:"Chapeamento de laje",coberturas:"Cobertura",limpeza:"Limpeza/manutenção"};
 var IMO_LABEL={casa:"Casa",sobrado:"Sobrado",comercio:"Comércio",galpao:"Galpão",condominio:"Condomínio"};
 var URG_LABEL={emergencia:"EMERGÊNCIA (vazando agora)",mes:"Resolver este mês",planejando:"Planejando/orçando",pesquisando:"Pesquisando preço"};
@@ -3363,7 +3372,8 @@ function submitForm(){
       {texto:"Tipo de imóvel",            label:(IMO_LABEL[lead.imovel]||"-"),  pontos:(lead["_score_imovel"]||0)},
       {texto:"Qual a urgência?",          label:(URG_LABEL[lead.urgencia]||"-"), pontos:(lead["_score_urgencia"]||0)}
     ],
-    extra:{bairro:bairro, cidade:cidade, metragem:lead.metragem}
+    extra:{bairro:bairro, cidade:cidade, metragem:lead.metragem},
+    utm:CM_UTM
   };
   if(CAPTA_ENDPOINT&&CAPTA_TOKEN){try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){console.warn('CAPTA',e);}}
   var msg=montarMsg(nome,bairro,cidade);
