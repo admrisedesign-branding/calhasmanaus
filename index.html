@@ -3230,9 +3230,8 @@
 
 <script>
 var WA_NUMBER="5592984813748";
-var CAPTA_ENDPOINT="https://capta.riseagencia.com/api/capta-ingest";
+var CAPTA_ENDPOINT="/api/lead";  /* o servidor do site acrescenta o código e repassa ao Capta */
 var CAPTA_SLUG="calhas-manaus";
-var CAPTA_TOKEN="c642a2f3c79b671a512f1fb80e3a88cd";  /* cole aqui o token que aparece no admin do Capta (Links do cliente) */
 /* De onde veio o lead: "site" nos CTAs da pagina, "whatsapp" no botao flutuante,
    ou o que vier na URL (?o=instagram, ?o=google, ?o=anuncio...) */
 var LEAD_ORIGEM="site";
@@ -3365,7 +3364,6 @@ function submitForm(){
   if(!nome||!fone||!bairro){showError('Preencha nome, WhatsApp e bairro.');return;}
   var phone=normalizePhone(fone); lead.score=calcScore();
   var payload={
-    slug:CAPTA_SLUG, token:CAPTA_TOKEN,
     nome:nome, contato:phone, origem:LEAD_ORIGEM,
     respostas:[
       {texto:"Qual serviço você precisa?", label:(SVC_LABEL[lead.servico]||"-"), pontos:(lead["_score_servico"]||0)},
@@ -3375,7 +3373,7 @@ function submitForm(){
     extra:{bairro:bairro, cidade:cidade, metragem:lead.metragem},
     utm:CM_UTM
   };
-  if(CAPTA_ENDPOINT&&CAPTA_TOKEN){try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){console.warn('CAPTA',e);}}
+  if(CAPTA_ENDPOINT){try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){console.warn('CAPTA',e);}}
   var msg=montarMsg(nome,bairro,cidade);
   setFlag('cm_lead','1'); setFlag('cm_wamsg', msg);
   document.getElementById('formSteps').style.display='none';
