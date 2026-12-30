@@ -3288,8 +3288,9 @@ function montarMsg(nome,bairro,cidade){
 var lead={servico:"",imovel:"",metragem:"",urgencia:"",score:0};
 
 /* Mede cliques que abrem o WhatsApp (conversão do Google Ads) */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a){try{gtag('event','contact',{method:'whatsapp'});}catch(_){}}},true);
-(function(){var o=window.open;window.open=function(u){try{if(String(u).indexOf('wa.me')>-1&&!window.__cmForm){gtag('event','contact',{method:'whatsapp'});}}catch(_){}return o.apply(window,arguments);};})();
+function cmWaConv(){gtag('event','contact',{method:'whatsapp'});gtag('event','conversion',{send_to:'AW-18643059974/qsKoCLnw4tgdEIaK2rlF',value:1.0,currency:'BRL'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a){try{cmWaConv();}catch(_){}}},true);
+(function(){var o=window.open;window.open=function(u){try{if(String(u).indexOf('wa.me')>-1&&!window.__cmForm){cmWaConv();}}catch(_){}return o.apply(window,arguments);};})();
 function waLink(msg){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);}
 function openWhatsApp(ctx){window.open(waLink("Olá! "+ (ctx||"") +" — gostaria de um orçamento de calhas/telhado."),"_blank");}
 function closeTopbar(){var t=document.getElementById('topbar');if(t)t.style.display='none';}
@@ -3385,6 +3386,7 @@ function submitForm(){
   };
   if(CAPTA_ENDPOINT){try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){console.warn('CAPTA',e);}}
   try{gtag('event','generate_lead',{form_name:'orcamento',servico:lead.servico||'',imovel:lead.imovel||''});}catch(e){}
+  try{gtag('event','conversion',{send_to:'AW-18643059974/KlipCLGeuc8dEIaK2rlF',value:1.0,currency:'BRL'});}catch(e){}
   var msg=montarMsg(nome,bairro,cidade);
   setFlag('cm_lead','1'); setFlag('cm_wamsg', msg);
   document.getElementById('formSteps').style.display='none';
