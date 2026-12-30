@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag (Google Ads Calhas Manaus) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WNNW5P6H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Calhas Manaus | Calhas, Rufos, Telhados e Estruturas Metálicas em Manaus</title>
@@ -3280,6 +3287,9 @@ function montarMsg(nome,bairro,cidade){
 }
 var lead={servico:"",imovel:"",metragem:"",urgencia:"",score:0};
 
+/* Mede cliques que abrem o WhatsApp (conversão do Google Ads) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a){try{gtag('event','contact',{method:'whatsapp'});}catch(_){}}},true);
+(function(){var o=window.open;window.open=function(u){try{if(String(u).indexOf('wa.me')>-1&&!window.__cmForm){gtag('event','contact',{method:'whatsapp'});}}catch(_){}return o.apply(window,arguments);};})();
 function waLink(msg){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);}
 function openWhatsApp(ctx){window.open(waLink("Olá! "+ (ctx||"") +" — gostaria de um orçamento de calhas/telhado."),"_blank");}
 function closeTopbar(){var t=document.getElementById('topbar');if(t)t.style.display='none';}
@@ -3374,12 +3384,13 @@ function submitForm(){
     utm:CM_UTM
   };
   if(CAPTA_ENDPOINT){try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){console.warn('CAPTA',e);}}
+  try{gtag('event','generate_lead',{form_name:'orcamento',servico:lead.servico||'',imovel:lead.imovel||''});}catch(e){}
   var msg=montarMsg(nome,bairro,cidade);
   setFlag('cm_lead','1'); setFlag('cm_wamsg', msg);
   document.getElementById('formSteps').style.display='none';
   document.getElementById('formSuccess').style.display='block';
   document.getElementById('whatsappLink').href=waLink(msg);
-  window.open(waLink(msg),'_blank');
+  window.__cmForm=1; window.open(waLink(msg),'_blank'); window.__cmForm=0;
 }
 
 /* ---- movido do ld+json (corrigido) ---- */
